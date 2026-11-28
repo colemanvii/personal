@@ -6,12 +6,15 @@
 // It checks, and lists everything still missing:
 //   - the page (src/collection-001/index.njk) holds twelve works, each with its Shopify
 //     handle, title, medium, size, image (in the folder) and alt text;
-//   - every handle is a product published to the store's sales channel, and no two
-//     works share one;
+//   - no two works share a handle, and from the release time every handle is a product
+//     published to the store's sales channel (the products stay unpublished until then,
+//     so before it an unpublished handle is expected and listed, not failed);
 //   - Shopify answers in a real browser on the built site (/available/ as a control);
 //   - before the release time, every work shows Inquire only: no price, no Sold;
 //   - after it, every work shows its live price and Purchase, or Sold, and Purchase
 //     opens a real Shopify checkout (a cart is created; nothing is bought).
+// Run it before merging (before the release time), and again once the products are
+// published at the release. Set RELEASE_CHECK_AT to an ISO time to check as of then.
 // Not part of `npm test`: it depends on the live store and on content still to come.
 const { chromium } = require("playwright");
 const matter = require("gray-matter");
@@ -43,6 +46,9 @@ async function storefront(query, variables = {}) {
   const pieces = data.pieces || [];
   const release = Date.parse(data.release);
   if (Number.isNaN(release)) fail("release", `"${data.release}" is not a date and time`);
+  const now = process.env.RELEASE_CHECK_AT ? Date.parse(process.env.RELEASE_CHECK_AT) : Date.now();
+  const released = !(release > now);
+  console.log(`Release: ${new Date(release).toISOString()}; checking as ${released ? "released" : "before the release"}`);
   if (pieces.length !== WORKS) fail("works", `${pieces.length} works on the page, not ${WORKS}`);
   const missing = [];
   pieces.forEach((p, i) => {
@@ -70,7 +76,8 @@ async function storefront(query, variables = {}) {
   }
   for (const h of handles) {
     const p = products.get(h);
-    if (products.size && !p) fail(`handle ${h}`, "no published product with this handle (unpublished, misspelled or deleted)");
+    if (products.size && !p && released) fail(`handle ${h}`, "no published product with this handle (unpublished, misspelled or deleted)");
+    else if (products.size && !p) console.log(`  ${h}: not published yet (expected until the release)`);
     else if (p) console.log(`  ${h}: "${p.title}", ${p.availableForSale ? `on sale at ${p.variants.nodes[0].price.amount} ${p.variants.nodes[0].price.currencyCode}` : "not for sale"}`);
   }
 

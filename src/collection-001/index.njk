@@ -3,10 +3,12 @@ layout: base.njk
 title: Collection 001
 summary: "Collection 001, The Beauty of Being Alive: twelve works by Cole Calfee, released November 30, 2026."
 permalink: /collection-001/
-# The moment the collection opens. Until then each work shows Inquire only; from then,
-# Shopify decides: a price and Purchase, or Sold. (Shopify cannot tell the page
-# "not yet on sale" from "sold", so the page needs the date to tell them apart.)
-release: "2026-11-30T00:00:00-06:00"
+# The moment the collection opens: 9:00 a.m. Eastern, Monday, November 30, 2026.
+# Until then each work shows Inquire only; from then, Shopify decides: a price and
+# Purchase, or Sold. (Shopify cannot tell the page "not yet on sale" from "sold", so
+# the page needs the time to tell them apart.) The Shopify products stay unpublished
+# until this moment; a work whose product is not yet published shows Inquire.
+release: "2026-11-30T09:00:00-05:00"
 # The twelve works, in order, one screen each. Nothing here is invented: fill in what
 # the work is, exactly as it should read. Empty fields are simply not shown.
 #   handle   the product's handle in Shopify (the last part of its URL). Shopify alone
