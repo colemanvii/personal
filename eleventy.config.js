@@ -77,6 +77,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("inlineCss", file => fs.readFileSync(file, "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s*\n\s*/g, "\n"));
   eleventyConfig.addFilter("esc", esc);
   eleventyConfig.addFilter("year", () => new Date().getFullYear());
+  // "2026-11-30T00:00:00-06:00" → "November 30, 2026", as the date reads in Nashville.
+  eleventyConfig.addFilter("longDate", s => new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "America/Chicago" }).format(new Date(s)));
 
   return {
     dir: { input: "src", output: OUTPUT, includes: "_includes", data: "_data" },

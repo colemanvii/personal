@@ -7,7 +7,7 @@ import { leadImage } from "../../lib/media.js";
 export default {
   ogImage: async data => {
     if (!data.page?.inputPath || data.permalink === false) return null;
-    const src = leadImage(data.media) || data.ogSource;
+    const src = leadImage(data.media) || data.ogSource || data.pieces?.find(p => p.src)?.src;
     if (!src) return null;
     const file = path.join(path.dirname(data.page.inputPath), src);
     return data.site.url + (await ogCard(file, data.page.fileSlug || "home"));

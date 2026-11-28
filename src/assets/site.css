@@ -148,14 +148,16 @@ img, svg, video, iframe { display: block; }
 .piece .price { font-variant-numeric: tabular-nums; }
 .piece [hidden] { display: none; }  /* .act sets a display; hidden must still hide */
 
-/* Collection 001: until a work's image is in, a thin grey outline in the work's proportions
-   (--r, width / height) holds its place, fitted inside the screen exactly as an image is. */
+/* Collection 001: each work is shown whole, in its own proportions. Its caption runs to
+   four lines (number, title, medium and size, edition) above the purchase row. Until a
+   work's image is in, a thin grey outline holds its place, fitted as an image would be. */
 .coll .screen { container-type: inline-size; }
+.coll .piece img, .slot { --cap: 124px; }
 .slot {
   position: relative;
-  aspect-ratio: var(--r);
-  width: min(100cqw, calc((100vh - 2 * var(--pad) - 104px) * var(--r)));
-  width: min(100cqw, calc((100svh - 2 * var(--pad) - 104px) * var(--r)));
+  aspect-ratio: 4 / 5;
+  width: min(100cqw, calc((100vh - 2 * var(--pad) - var(--cap)) * 0.8));
+  width: min(100cqw, calc((100svh - 2 * var(--pad) - var(--cap)) * 0.8));
 }
 .slot::before { content: ""; position: absolute; inset: 0; border: 1px solid currentColor; opacity: 0.25; }
 

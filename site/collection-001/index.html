@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Collection 001 — Cole Calfee</title>
-<meta name="description" content="Collection 001, The Beauty of Being Alive: new work by Cole Calfee, released November 30, 2026.">
+<meta name="description" content="Collection 001, The Beauty of Being Alive: twelve works by Cole Calfee, released November 30, 2026.">
 <link rel="canonical" href="https://colecalfee.com/collection-001/">
 <meta name="theme-color" content="#f8f8f6">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cole Calfee">
 <meta property="og:title" content="Collection 001 — Cole Calfee">
-<meta property="og:description" content="Collection 001, The Beauty of Being Alive: new work by Cole Calfee, released November 30, 2026.">
+<meta property="og:description" content="Collection 001, The Beauty of Being Alive: twelve works by Cole Calfee, released November 30, 2026.">
 <meta property="og:url" content="https://colecalfee.com/collection-001/">
 <meta property="og:image" content="https://colecalfee.com/share.jpg">
 <meta property="og:image:width" content="1200">
@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="Collection 001 — Cole Calfee">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Collection 001 — Cole Calfee">
-<meta name="twitter:description" content="Collection 001, The Beauty of Being Alive: new work by Cole Calfee, released November 30, 2026.">
+<meta name="twitter:description" content="Collection 001, The Beauty of Being Alive: twelve works by Cole Calfee, released November 30, 2026.">
 <meta name="twitter:image" content="https://colecalfee.com/share.jpg">
 <link rel="preload" href="/fonts/geist-mono-v6.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -136,11 +136,12 @@ max-height: calc(100svh - 2 * var(--pad) - var(--cap));
 .piece .price { font-variant-numeric: tabular-nums; }
 .piece [hidden] { display: none; }
 .coll .screen { container-type: inline-size; }
+.coll .piece img, .slot { --cap: 124px; }
 .slot {
 position: relative;
-aspect-ratio: var(--r);
-width: min(100cqw, calc((100vh - 2 * var(--pad) - 104px) * var(--r)));
-width: min(100cqw, calc((100svh - 2 * var(--pad) - 104px) * var(--r)));
+aspect-ratio: 4 / 5;
+width: min(100cqw, calc((100vh - 2 * var(--pad) - var(--cap)) * 0.8));
+width: min(100cqw, calc((100svh - 2 * var(--pad) - var(--cap)) * 0.8));
 }
 .slot::before { content: ""; position: absolute; inset: 0; border: 1px solid currentColor; opacity: 0.25; }
 @media (max-width: 1023px) {
@@ -168,12 +169,12 @@ width: min(100cqw, calc((100svh - 2 * var(--pad) - 104px) * var(--r)));
 
 </head>
 <body>
-<main id="main" class="split coll">
+<main id="main" class="split coll" data-release="2026-11-30T00:00:00-06:00">
 <header class="about">
 <div>
 <h1>Collection 001</h1>
 <p>The Beauty of Being Alive</p>
-<dl class="meta"><dt>Release</dt><dd>November 30, 2026</dd><dt>Works</dt><dd>6</dd></dl>
+<dl class="meta"><dt>Release</dt><dd>November 30, 2026</dd><dt>Works</dt><dd>12</dd></dl>
 <p>Purchase opens a secure Shopify checkout. To ask about a work, use Inquire.</p>
 <nav class="go" aria-label="Site">
 <a href="/available/">Available</a><a href="/index/">Index</a><a href="/info/">Contact</a><a href="/">Home</a><button type="button" class="cwt"><span class="d">Dark</span><span class="l">Light</span></button></nav>
@@ -182,55 +183,109 @@ width: min(100cqw, calc((100svh - 2 * var(--pad) - 104px) * var(--r)));
 <div class="media">
 <div class="screen">
 <figure class="fig piece">
-<div class="slot" style="--r:4/5" aria-hidden="true"></div>
+<div class="slot" aria-hidden="true"></div>
 <figcaption>
-<span>Work 01</span>
-<span class="sale"><span class="price" hidden></span><button type="button" class="act" data-buy hidden>Purchase</button><!--email_off--><a class="act" data-inquire href="mailto:colecalfee@gmail.com?subject=Work%2001">Inquire</a><!--/email_off--></span>
+<span class="no">01 / 12</span>
+<span class="sale"><span class="price" hidden></span><button type="button" class="act" data-buy hidden>Purchase</button><!--email_off--><a class="act" data-inquire href="mailto:colecalfee@gmail.com?subject=Collection%20001%2C%2001%20%2F%2012">Inquire</a><!--/email_off--></span>
 </figcaption>
 </figure>
 </div>
 <div class="screen">
 <figure class="fig piece">
-<div class="slot" style="--r:4/5" aria-hidden="true"></div>
+<div class="slot" aria-hidden="true"></div>
 <figcaption>
-<span>Work 02</span>
-<span class="sale"><span class="price" hidden></span><button type="button" class="act" data-buy hidden>Purchase</button><!--email_off--><a class="act" data-inquire href="mailto:colecalfee@gmail.com?subject=Work%2002">Inquire</a><!--/email_off--></span>
+<span class="no">02 / 12</span>
+<span class="sale"><span class="price" hidden></span><button type="button" class="act" data-buy hidden>Purchase</button><!--email_off--><a class="act" data-inquire href="mailto:colecalfee@gmail.com?subject=Collection%20001%2C%2002%20%2F%2012">Inquire</a><!--/email_off--></span>
 </figcaption>
 </figure>
 </div>
 <div class="screen">
 <figure class="fig piece">
-<div class="slot" style="--r:4/5" aria-hidden="true"></div>
+<div class="slot" aria-hidden="true"></div>
 <figcaption>
-<span>Work 03</span>
-<span class="sale"><span class="price" hidden></span><button type="button" class="act" data-buy hidden>Purchase</button><!--email_off--><a class="act" data-inquire href="mailto:colecalfee@gmail.com?subject=Work%2003">Inquire</a><!--/email_off--></span>
+<span class="no">03 / 12</span>
+<span class="sale"><span class="price" hidden></span><button type="button" class="act" data-buy hidden>Purchase</button><!--email_off--><a class="act" data-inquire href="mailto:colecalfee@gmail.com?subject=Collection%20001%2C%2003%20%2F%2012">Inquire</a><!--/email_off--></span>
 </figcaption>
 </figure>
 </div>
 <div class="screen">
 <figure class="fig piece">
-<div class="slot" style="--r:4/5" aria-hidden="true"></div>
+<div class="slot" aria-hidden="true"></div>
 <figcaption>
-<span>Work 04</span>
-<span class="sale"><span class="price" hidden></span><button type="button" class="act" data-buy hidden>Purchase</button><!--email_off--><a class="act" data-inquire href="mailto:colecalfee@gmail.com?subject=Work%2004">Inquire</a><!--/email_off--></span>
+<span class="no">04 / 12</span>
+<span class="sale"><span class="price" hidden></span><button type="button" class="act" data-buy hidden>Purchase</button><!--email_off--><a class="act" data-inquire href="mailto:colecalfee@gmail.com?subject=Collection%20001%2C%2004%20%2F%2012">Inquire</a><!--/email_off--></span>
 </figcaption>
 </figure>
 </div>
 <div class="screen">
 <figure class="fig piece">
-<div class="slot" style="--r:4/5" aria-hidden="true"></div>
+<div class="slot" aria-hidden="true"></div>
 <figcaption>
-<span>Work 05</span>
-<span class="sale"><span class="price" hidden></span><button type="button" class="act" data-buy hidden>Purchase</button><!--email_off--><a class="act" data-inquire href="mailto:colecalfee@gmail.com?subject=Work%2005">Inquire</a><!--/email_off--></span>
+<span class="no">05 / 12</span>
+<span class="sale"><span class="price" hidden></span><button type="button" class="act" data-buy hidden>Purchase</button><!--email_off--><a class="act" data-inquire href="mailto:colecalfee@gmail.com?subject=Collection%20001%2C%2005%20%2F%2012">Inquire</a><!--/email_off--></span>
 </figcaption>
 </figure>
 </div>
 <div class="screen">
 <figure class="fig piece">
-<div class="slot" style="--r:4/5" aria-hidden="true"></div>
+<div class="slot" aria-hidden="true"></div>
 <figcaption>
-<span>Work 06</span>
-<span class="sale"><span class="price" hidden></span><button type="button" class="act" data-buy hidden>Purchase</button><!--email_off--><a class="act" data-inquire href="mailto:colecalfee@gmail.com?subject=Work%2006">Inquire</a><!--/email_off--></span>
+<span class="no">06 / 12</span>
+<span class="sale"><span class="price" hidden></span><button type="button" class="act" data-buy hidden>Purchase</button><!--email_off--><a class="act" data-inquire href="mailto:colecalfee@gmail.com?subject=Collection%20001%2C%2006%20%2F%2012">Inquire</a><!--/email_off--></span>
+</figcaption>
+</figure>
+</div>
+<div class="screen">
+<figure class="fig piece">
+<div class="slot" aria-hidden="true"></div>
+<figcaption>
+<span class="no">07 / 12</span>
+<span class="sale"><span class="price" hidden></span><button type="button" class="act" data-buy hidden>Purchase</button><!--email_off--><a class="act" data-inquire href="mailto:colecalfee@gmail.com?subject=Collection%20001%2C%2007%20%2F%2012">Inquire</a><!--/email_off--></span>
+</figcaption>
+</figure>
+</div>
+<div class="screen">
+<figure class="fig piece">
+<div class="slot" aria-hidden="true"></div>
+<figcaption>
+<span class="no">08 / 12</span>
+<span class="sale"><span class="price" hidden></span><button type="button" class="act" data-buy hidden>Purchase</button><!--email_off--><a class="act" data-inquire href="mailto:colecalfee@gmail.com?subject=Collection%20001%2C%2008%20%2F%2012">Inquire</a><!--/email_off--></span>
+</figcaption>
+</figure>
+</div>
+<div class="screen">
+<figure class="fig piece">
+<div class="slot" aria-hidden="true"></div>
+<figcaption>
+<span class="no">09 / 12</span>
+<span class="sale"><span class="price" hidden></span><button type="button" class="act" data-buy hidden>Purchase</button><!--email_off--><a class="act" data-inquire href="mailto:colecalfee@gmail.com?subject=Collection%20001%2C%2009%20%2F%2012">Inquire</a><!--/email_off--></span>
+</figcaption>
+</figure>
+</div>
+<div class="screen">
+<figure class="fig piece">
+<div class="slot" aria-hidden="true"></div>
+<figcaption>
+<span class="no">10 / 12</span>
+<span class="sale"><span class="price" hidden></span><button type="button" class="act" data-buy hidden>Purchase</button><!--email_off--><a class="act" data-inquire href="mailto:colecalfee@gmail.com?subject=Collection%20001%2C%2010%20%2F%2012">Inquire</a><!--/email_off--></span>
+</figcaption>
+</figure>
+</div>
+<div class="screen">
+<figure class="fig piece">
+<div class="slot" aria-hidden="true"></div>
+<figcaption>
+<span class="no">11 / 12</span>
+<span class="sale"><span class="price" hidden></span><button type="button" class="act" data-buy hidden>Purchase</button><!--email_off--><a class="act" data-inquire href="mailto:colecalfee@gmail.com?subject=Collection%20001%2C%2011%20%2F%2012">Inquire</a><!--/email_off--></span>
+</figcaption>
+</figure>
+</div>
+<div class="screen">
+<figure class="fig piece">
+<div class="slot" aria-hidden="true"></div>
+<figcaption>
+<span class="no">12 / 12</span>
+<span class="sale"><span class="price" hidden></span><button type="button" class="act" data-buy hidden>Purchase</button><!--email_off--><a class="act" data-inquire href="mailto:colecalfee@gmail.com?subject=Collection%20001%2C%2012%20%2F%2012">Inquire</a><!--/email_off--></span>
 </figcaption>
 </figure>
 </div>

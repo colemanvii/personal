@@ -1,4 +1,4 @@
 {#- One work's purchase row. Shopify is wired by the piece's data-handle (see
     /js/available.js): with a live product it shows the price and Purchase, which
     opens Shopify checkout; sold, it shows Sold; with no product, only Inquire. -#}
-<span class="sale"><span class="price" hidden></span><button type="button" class="act" data-buy hidden>Purchase</button><!--email_off--><a class="act" data-inquire href="mailto:{{ site.email }}?subject={{ p.title | urlencode }}">Inquire</a><!--/email_off--></span>
+<span class="sale"><span class="price" hidden></span><button type="button" class="act" data-buy hidden>Purchase</button><!--email_off--><a class="act" data-inquire href="mailto:{{ site.email }}?subject={{ (subject or p.title) | urlencode }}">Inquire</a><!--/email_off--></span>

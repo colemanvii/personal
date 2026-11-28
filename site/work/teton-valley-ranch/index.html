@@ -136,11 +136,12 @@ max-height: calc(100svh - 2 * var(--pad) - var(--cap));
 .piece .price { font-variant-numeric: tabular-nums; }
 .piece [hidden] { display: none; }
 .coll .screen { container-type: inline-size; }
+.coll .piece img, .slot { --cap: 124px; }
 .slot {
 position: relative;
-aspect-ratio: var(--r);
-width: min(100cqw, calc((100vh - 2 * var(--pad) - 104px) * var(--r)));
-width: min(100cqw, calc((100svh - 2 * var(--pad) - 104px) * var(--r)));
+aspect-ratio: 4 / 5;
+width: min(100cqw, calc((100vh - 2 * var(--pad) - var(--cap)) * 0.8));
+width: min(100cqw, calc((100svh - 2 * var(--pad) - var(--cap)) * 0.8));
 }
 .slot::before { content: ""; position: absolute; inset: 0; border: 1px solid currentColor; opacity: 0.25; }
 @media (max-width: 1023px) {

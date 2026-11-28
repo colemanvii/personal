@@ -15,7 +15,7 @@ to `site/`, which is what Cloudflare Pages publishes.
 | `/` | `src/landing.njk`: the landing page, one stationary viewport (see Permanent requirements) |
 | `/index/` | `src/index.njk`: the index of every work |
 | `/work/<name>/` | `src/work/<name>/index.md`, one per work |
-| `/collection-001/` | `src/collection-001/index.njk`: Collection 001, The Beauty of Being Alive (released November 30, 2026). Each work's Shopify handle and image are set in its front matter; a work with no image yet shows a thin outline in its place |
+| `/collection-001/` | `src/collection-001/index.njk`: Collection 001, The Beauty of Being Alive, twelve works released November 30, 2026. Each work's caption, image and Shopify handle are set in its front matter; price, stock and checkout come live from Shopify after the release time |
 | `/available/` | `src/available/index.njk`: paintings for sale (live price and checkout from Shopify) |
 | `/info/` | `src/info/index.njk`: Contact, one stationary viewport, styled inline like `/` |
 | `/404.html`, `/sitemap.xml`, `/robots.txt` | `src/` |
@@ -174,6 +174,15 @@ python3 -m http.server 4173 --bind 127.0.0.1 --directory site &
 npm test             # every page at 375, 390, 430, 768 and 1440px, then the home page
                      # held to one stationary viewport at 16 sizes, then every other
                      # page held to its screens at 11 sizes
+```
+
+Before a release, check Collection 001 against the live Shopify store. It lists every
+work still missing a caption, image or Shopify handle, any handle that is not a
+published product, and checks the page before and after the release time and that
+Purchase opens a real checkout (a cart is created; nothing is bought):
+
+```sh
+npm run test:release
 ```
 
 Routing runs under Cloudflare's own Pages server, which reads `_redirects`:

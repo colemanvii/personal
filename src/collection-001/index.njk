@@ -1,50 +1,64 @@
 ---
 layout: base.njk
 title: Collection 001
-summary: "Collection 001, The Beauty of Being Alive: new work by Cole Calfee, released November 30, 2026."
+summary: "Collection 001, The Beauty of Being Alive: twelve works by Cole Calfee, released November 30, 2026."
 permalink: /collection-001/
-# Each piece is one screen. To fill a piece in:
-#   handle  the product's handle in Shopify (its URL name). With a handle, the live
-#           price, Purchase and Sold come from Shopify; without one, only Inquire.
-#           Until the product is published to the shop's sales channel, the piece
-#           shows Inquire, so the page can go up before the release.
-#   src     the image file, put in this folder. Until there is one, a thin outline
-#           in the work's proportions (ratio, width / height) holds its place.
+# The moment the collection opens. Until then each work shows Inquire only; from then,
+# Shopify decides: a price and Purchase, or Sold. (Shopify cannot tell the page
+# "not yet on sale" from "sold", so the page needs the date to tell them apart.)
+release: "2026-11-30T00:00:00-06:00"
+# The twelve works, in order, one screen each. Nothing here is invented: fill in what
+# the work is, exactly as it should read. Empty fields are simply not shown.
+#   handle   the product's handle in Shopify (the last part of its URL). Shopify alone
+#            sets the price, the stock and the checkout.
+#   title, medium, size, edition   the caption, as written (edition only for editions)
+#   src, alt the image file, put in this folder, and what it shows. The image is shown
+#            whole, in its own proportions; until there is one, a thin outline holds
+#            the place.
+# `npm run test:release` checks every work is complete and live in Shopify.
 pieces:
-  - { handle: "", title: "Work 01", medium: "", size: "", src: "", alt: "", ratio: "4/5" }
-  - { handle: "", title: "Work 02", medium: "", size: "", src: "", alt: "", ratio: "4/5" }
-  - { handle: "", title: "Work 03", medium: "", size: "", src: "", alt: "", ratio: "4/5" }
-  - { handle: "", title: "Work 04", medium: "", size: "", src: "", alt: "", ratio: "4/5" }
-  - { handle: "", title: "Work 05", medium: "", size: "", src: "", alt: "", ratio: "4/5" }
-  - { handle: "", title: "Work 06", medium: "", size: "", src: "", alt: "", ratio: "4/5" }
+  - { handle: "", title: "", medium: "", size: "", edition: "", src: "", alt: "" }
+  - { handle: "", title: "", medium: "", size: "", edition: "", src: "", alt: "" }
+  - { handle: "", title: "", medium: "", size: "", edition: "", src: "", alt: "" }
+  - { handle: "", title: "", medium: "", size: "", edition: "", src: "", alt: "" }
+  - { handle: "", title: "", medium: "", size: "", edition: "", src: "", alt: "" }
+  - { handle: "", title: "", medium: "", size: "", edition: "", src: "", alt: "" }
+  - { handle: "", title: "", medium: "", size: "", edition: "", src: "", alt: "" }
+  - { handle: "", title: "", medium: "", size: "", edition: "", src: "", alt: "" }
+  - { handle: "", title: "", medium: "", size: "", edition: "", src: "", alt: "" }
+  - { handle: "", title: "", medium: "", size: "", edition: "", src: "", alt: "" }
+  - { handle: "", title: "", medium: "", size: "", edition: "", src: "", alt: "" }
+  - { handle: "", title: "", medium: "", size: "", edition: "", src: "", alt: "" }
 ---
 {%- set go -%}
 <a href="/available/">Available</a><a href="/index/">Index</a><a href="/info/">Contact</a><a href="/">Home</a>{% include "colorway-button.njk" %}
 {%- endset -%}
-<main id="main" class="split coll">
+<main id="main" class="split coll" data-release="{{ release }}">
 <header class="about">
 <div>
 <h1>Collection 001</h1>
 <p>The Beauty of Being Alive</p>
-<dl class="meta"><dt>Release</dt><dd>November 30, 2026</dd><dt>Works</dt><dd>{{ pieces.length }}</dd></dl>
+<dl class="meta"><dt>Release</dt><dd>{{ release | longDate }}</dd><dt>Works</dt><dd>{{ pieces.length }}</dd></dl>
 <p>Purchase opens a secure Shopify checkout. To ask about a work, use Inquire.</p>
 <nav class="go" aria-label="Site">{{ go | safe }}</nav>
 </div>
 </header>
 <div class="media">
 {%- for p in pieces %}
+{%- set no = (loop.index | string).padStart(2, "0") + " / " + (pieces.length | string).padStart(2, "0") %}
+{%- set subject = p.title or ("Collection 001, " + no) %}
 <div class="screen">
 <figure class="fig piece"{% if p.handle %} data-handle="{{ p.handle }}"{% endif %}>
 {%- if p.src %}
 {% picture p.src, p.alt, "(min-width: 1024px) 64vw, (min-width: 700px) calc(100vw - 48px), calc(100vw - 32px)", loop.first %}
 {%- else %}
-<div class="slot" style="--r:{{ p.ratio or '4/5' }}" aria-hidden="true"></div>
+<div class="slot" aria-hidden="true"></div>
 {%- endif %}
 <figcaption>
-<span>{{ p.title }}</span>
-{%- if p.medium or p.size %}
-<span>{{ [p.medium, p.size] | select | join(", ") }}</span>
-{%- endif %}
+<span class="no">{{ no }}</span>
+{%- if p.title %}<span>{{ p.title }}</span>{% endif %}
+{%- if p.medium or p.size %}<span>{{ [p.medium, p.size] | select | join(", ") }}</span>{% endif %}
+{%- if p.edition %}<span>{{ p.edition }}</span>{% endif %}
 {% include "sale-row.njk" %}
 </figcaption>
 </figure>

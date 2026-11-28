@@ -1,9 +1,15 @@
 /* Available and Collection 001: live price and one-click checkout from Shopify.
  * Each .piece with a data-handle is matched to the Shopify product of that handle.
- * Without Shopify (offline, blocked, not yet published), each work keeps its Inquire link. */
+ * Without Shopify (offline, blocked, not published), each work keeps its Inquire link.
+ *
+ * A page with a release time (data-release) shows Inquire only until that moment:
+ * Shopify reports a work not yet on sale exactly as it reports a sold one, so before
+ * the release nothing from Shopify is shown, and no work can read as Sold. */
 import { fetchProducts, priceLabel, storefront } from "./storefront.js";
 
-const pieces = [...document.querySelectorAll(".piece[data-handle]")];
+const release = Date.parse(document.querySelector("[data-release]")?.dataset.release || "");
+const open = !(release > Date.now());
+const pieces = open ? [...document.querySelectorAll(".piece[data-handle]")] : [];
 
 async function checkout(product, button) {
   button.disabled = true;
