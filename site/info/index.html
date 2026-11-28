@@ -52,6 +52,7 @@ nav a{display:inline-flex;align-items:center;min-height:44px}
 a:hover{text-decoration:underline;text-underline-offset:4px}
 a:focus-visible{outline:1px solid currentColor;outline-offset:4px}
 @media(max-width:600px){main{padding:16px;gap:12px}.bio{gap:9px}nav{column-gap:20px}}
+.note{display:grid;gap:8px}.note label{margin-top:4px}.note input,.note textarea,.note button{font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:0;padding:9px;min-width:0}.note textarea{resize:vertical}.note button{justify-self:start;cursor:pointer;padding:10px 16px}.note button:hover{background:var(--ink);color:var(--paper)}.note-help{font-size:11px;opacity:.75}
 </style>
 <style>
 /* Colourways. The default is set here; the other applies when the visitor chooses it. */
@@ -81,6 +82,7 @@ a:focus-visible{outline:1px solid currentColor;outline-offset:4px}
 <p>I lead brand, marketing and business development at Freeman General Contracting, a hospitality builder based in Atlanta.</p>
 <p>I also run <a class="tangerine-link" href="https://ex-tangerina.com/">Tangerine</a>, an independent creative studio working with artists and brands.</p>
 </div>
+<form class="note" id="note"><label for="from">YOUR NAME</label><input id="from" name="from" autocomplete="name" required><label for="reply">YOUR EMAIL</label><input id="reply" name="reply" type="email" autocomplete="email" required><label for="message">LEAVE A NOTE</label><textarea id="message" name="message" rows="6" required></textarea><button type="submit">SEND VIA EMAIL →</button><p class="note-help">Opens your email app with the note ready to send.</p></form><script>document.getElementById('note').addEventListener('submit',function(e){e.preventDefault();const f=new FormData(this);location.href='mailto:colecalfee@gmail.com?subject='+encodeURIComponent('A note from '+f.get('from'))+'&body='+encodeURIComponent(f.get('message')+'\n\n'+f.get('from')+'\n'+f.get('reply'))})</script>
 <nav aria-label="Contact and navigation"><a href="mailto:colecalfee@gmail.com">EMAIL</a><a href="https://www.instagram.com/colecalfee/" rel="noopener">INSTAGRAM</a><a href="/index/">INDEX</a><a href="/">HOME</a><button type="button" class="cwt"><span class="d">Dark</span><span class="l">Light</span></button></nav>
 </main>
 <script>
