@@ -53,6 +53,11 @@ nav a span{display:block}
 a:hover{text-decoration:underline;text-underline-offset:4px}
 a:focus-visible{outline:none}
 a:focus-visible span{outline:1px solid currentColor;outline-offset:5px}
+/* Collection 001 release: "For sale" is the one word in colour. To end it, delete these
+   three lines (or set --sale back to var(--ink)) and the .sale link in the nav. */
+:root{--sale:#8c1c13}
+:root[data-colorway="earth"]{--sale:#e8a090}
+.sale{color:var(--sale)}
 @media(max-width:600px){header{padding:20px 16px}nav{gap:28px}}
 </style>
 <style>
@@ -77,7 +82,7 @@ a:focus-visible span{outline:1px solid currentColor;outline-offset:5px}
 <body>
 <header>
 <h1>Cole Calfee</h1>
-<nav aria-label="Primary"><a href="/index/"><span>Index</span></a><a href="/info/"><span>Contact</span></a><button type="button" class="cwt"><span class="d">Dark</span><span class="l">Light</span></button></nav>
+<nav aria-label="Primary"><a href="/index/"><span>Index</span></a><a href="/info/"><span>Contact</span></a><a class="sale" href="/collection-001/"><span>For&nbsp;sale</span></a><button type="button" class="cwt"><span class="d">Dark</span><span class="l">Light</span></button></nav>
 </header>
 <script>
 (function(){
