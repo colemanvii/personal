@@ -18,6 +18,7 @@
 /work                         /index/                            301
 /work/                        /index/                            301
 /available                    /available/                        301
+/collection-001               /collection-001/                   301
 /info                         /info/                             301
 
 /paintings/*                  /available/                        301

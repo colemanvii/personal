@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Collection 001 — Cole Calfee</title>
+<meta name="description" content="Collection 001, The Beauty of Being Alive: new work by Cole Calfee, released November 30, 2026.">
+<link rel="canonical" href="https://colecalfee.com/collection-001/">
+<meta name="theme-color" content="#f8f8f6">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cole Calfee">
+<meta property="og:title" content="Collection 001 — Cole Calfee">
+<meta property="og:description" content="Collection 001, The Beauty of Being Alive: new work by Cole Calfee, released November 30, 2026.">
+<meta property="og:url" content="https://colecalfee.com/collection-001/">
+<meta property="og:image" content="https://colecalfee.com/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Collection 001 — Cole Calfee">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Collection 001 — Cole Calfee">
+<meta name="twitter:description" content="Collection 001, The Beauty of Being Alive: new work by Cole Calfee, released November 30, 2026.">
+<meta name="twitter:image" content="https://colecalfee.com/share.jpg">
+<link rel="preload" href="/fonts/geist-mono-v6.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<style>
+@font-face { font-family: GeistMono; src: url("/fonts/geist-mono-v6.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: GeistMonoFallback; src: local("Menlo Regular"), local("Menlo-Regular"), local("Menlo"); size-adjust: 99.66%; }
+@font-face { font-family: GeistMonoFallbackWin; src: local("Consolas"); size-adjust: 109.13%; }
+@font-face { font-family: GeistMonoFallbackLinux; src: local("DejaVu Sans Mono"), local("DejaVuSansMono"); size-adjust: 99.66%; }
+:root {
+--font: GeistMono, GeistMonoFallback, GeistMonoFallbackWin, GeistMonoFallbackLinux, Menlo, Consolas, monospace;
+--pad: 24px;
+--gap: 24px;
+--row: 24px;
+--tap: 44px;
+--cap: 29px;
+}
+@media (max-width: 600px) { :root { --pad: 16px; --gap: 12px; } }
+@media (max-width: 1023px), (pointer: coarse) { :root { --row: 44px; } }
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--paper); color: var(--ink); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+margin: 0;
+min-height: 100%;
+min-height: 100svh;
+display: flex;
+flex-direction: column;
+background: var(--paper);
+font: 12px/1.4 var(--font);
+-webkit-font-smoothing: antialiased;
+}
+h1, h2, p, dl, dd, ol, ul, figure { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+h1, h2 { font: inherit; text-transform: uppercase; }
+a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+a:hover { text-decoration: underline; text-underline-offset: 4px; }
+:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-transform: uppercase; -webkit-tap-highlight-color: transparent; }
+button:hover { text-decoration: underline; text-underline-offset: 4px; }
+button[disabled] { cursor: default; text-decoration: none; }
+img, svg, video, iframe { display: block; }
+::selection { background: var(--ink); color: var(--paper); }
+.u { text-transform: uppercase; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.go { display: flex; flex-wrap: wrap; column-gap: 24px; align-items: center; text-transform: uppercase; }
+.go a { display: inline-flex; align-items: center; column-gap: 1ch; min-height: var(--tap); }
+@media (max-width: 600px) { .go { column-gap: 20px; } }
+.col { width: min(100%, var(--w, 72ch)); margin: auto; padding: var(--pad); display: grid; gap: var(--gap); }
+.idx { --w: 92ch; }
+.list a { display: grid; grid-template-columns: 4ch minmax(0, 1fr) minmax(0, 26ch) 7ch; column-gap: 2ch; align-items: center; min-height: var(--row); }
+.list a:hover { text-decoration: none; }
+.list a:hover .t, .list li:target .t { text-decoration: underline; text-underline-offset: 4px; }
+.list .t { text-transform: uppercase; }
+.list .y { text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 700px) {
+.list a { grid-template-columns: 4ch minmax(0, 1fr) auto; padding-block: 4px; }
+.list .d { grid-column: 2; grid-row: 2; }
+.list .y { grid-column: 3; grid-row: 1; }
+}
+.split { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); }
+.about { padding: var(--pad); display: flex; flex-direction: column; }
+.about > div { display: grid; gap: var(--gap); max-width: 48ch; }
+.no { font-variant-numeric: tabular-nums; }
+.meta { display: grid; grid-template-columns: 12ch minmax(0, 1fr); column-gap: 2ch; }
+.meta dt { text-transform: uppercase; }
+.meta dd { overflow-wrap: anywhere; }
+.desc { max-width: 60ch; }
+.desc p + p { margin-top: 1.4em; }
+.rel ul { display: flex; flex-wrap: wrap; column-gap: 20px; }
+.rel a { display: inline-flex; align-items: center; column-gap: 1ch; min-height: var(--tap); text-transform: uppercase; }
+.media { padding: 0 var(--pad) var(--pad); display: grid; row-gap: 48px; }
+.screen { display: flex; justify-content: center; align-items: center; min-width: 0; }
+.fig { min-width: 0; max-width: 100%; }
+.fig img, .fig video, .fig iframe {
+width: auto; height: auto;
+max-width: min(100%, var(--w, 100%));
+max-height: calc(100vh - 2 * var(--pad) - var(--cap));
+max-height: calc(100svh - 2 * var(--pad) - var(--cap));
+}
+.fig picture { display: block; }
+.fig figcaption, .set > p { margin-top: 12px; text-transform: uppercase; }
+.set { min-width: 0; max-width: 100%; }
+.row2, .row3 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px var(--pad); align-items: end; }
+.set .fig img { --cap: 58px; }
+.fig.mark .frame { display: grid; place-items: center; }
+.fig.mark img { width: min(100%, 320px); max-height: 40svh; }
+.pair .on-mobile { display: none; }
+@media (max-width: 699px) { .pair .on-desktop { display: none; } .pair .on-mobile { display: block; } }
+.film, .video { position: relative; display: block; }
+.film .play, .video .play { position: absolute; left: 12px; bottom: 12px; padding: 4px 8px; background: var(--paper); text-transform: uppercase; }
+.video iframe, video { width: 100%; aspect-ratio: inherit; border: 0; }
+.ph { display: flex; align-items: flex-end; width: min(100%, 60ch); padding: 12px; outline: 1px dashed var(--ink); outline-offset: -1px; text-transform: uppercase; }
+.go.end { padding: 0 var(--pad) var(--pad); }
+@media (min-width: 700px) {
+.row2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.row3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+.split { grid-template-columns: minmax(360px, 1fr) minmax(0, 2fr); }
+.about { padding: var(--pad) 48px; }
+.about > div { margin-block: auto; }
+.media { padding: 0 var(--pad) 0 0; row-gap: 0; }
+.screen { min-height: 100vh; min-height: 100svh; padding-block: var(--pad); }
+.go.end { display: none; }
+}
+@media (min-width: 1024px) and (min-height: 560px) {
+.about { position: sticky; top: 0; height: 100vh; height: 100svh; }
+}
+.piece figcaption { display: grid; }
+.piece img { --cap: 104px; }
+.piece .sale { display: flex; flex-wrap: wrap; align-items: center; column-gap: 20px; min-height: var(--tap); }
+.piece .act { display: inline-flex; align-items: center; min-height: var(--tap); text-transform: uppercase; }
+.piece .price { font-variant-numeric: tabular-nums; }
+.piece [hidden] { display: none; }
+.coll .screen { container-type: inline-size; }
+.slot {
+position: relative;
+aspect-ratio: var(--r);
+width: min(100cqw, calc((100vh - 2 * var(--pad) - 104px) * var(--r)));
+width: min(100cqw, calc((100svh - 2 * var(--pad) - 104px) * var(--r)));
+}
+.slot::before { content: ""; position: absolute; inset: 0; border: 1px solid currentColor; opacity: 0.25; }
+@media (max-width: 1023px) {
+.col, .about, .media, .go.end { padding-left: max(var(--pad), env(safe-area-inset-left)); padding-right: max(var(--pad), env(safe-area-inset-right)); }
+.go.end { padding-bottom: max(var(--pad), env(safe-area-inset-bottom)); }
+}
+</style>
+<style>
+/* Colourways. The default is set here; the other applies when the visitor chooses it. */
+:root{--paper:#f8f8f6;--ink:#171717}
+:root[data-colorway="earth"]{--paper:#473931;--ink:#e9e0d6;color-scheme:dark}
+/* The switch is one more word in each page's row of links: DARK, or LIGHT when brown.
+   It always takes five letters of room, so switching never moves the other links, and
+   like the links on / it is a 44px target without taking 44px of the layout. */
+.cwt{display:none;margin:-14px 0;padding:14px 0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-transform:uppercase;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cw-on .cwt{display:inline-block}
+.cwt span{display:block;width:5ch}
+.cwt .l,[data-colorway="earth"] .cwt .d{display:none}
+[data-colorway="earth"] .cwt .l{display:block}
+.cwt:hover span{text-decoration:underline;text-underline-offset:4px}
+.cwt:focus-visible{outline:none}
+.cwt:focus-visible span{outline:1px solid currentColor;outline-offset:5px}
+</style>
+<script>(function(r){r.classList.add("cw-on");try{if(localStorage.getItem("colorway")==="earth")r.dataset.colorway="earth"}catch(e){}})(document.documentElement)</script>
+
+</head>
+<body>
+<main id="main" class="split coll">
+<header class="about">
+<div>
+<h1>Collection 001</h1>
+<p>The Beauty of Being Alive</p>
+<dl class="meta"><dt>Release</dt><dd>November 30, 2026</dd><dt>Works</dt><dd>6</dd></dl>
+<p>Purchase opens a secure Shopify checkout. To ask about a work, use Inquire.</p>
+<nav class="go" aria-label="Site">
+<a href="/available/">Available</a><a href="/index/">Index</a><a href="/info/">Contact</a><a href="/">Home</a><button type="button" class="cwt"><span class="d">Dark</span><span class="l">Light</span></button></nav>
+</div>
+</header>
+<div class="media">
+<div class="screen">
+<figure class="fig piece">
+<div class="slot" style="--r:4/5" aria-hidden="true"></div>
+<figcaption>
+<span>Work 01</span>
+<span class="sale"><span class="price" hidden></span><button type="button" class="act" data-buy hidden>Purchase</button><!--email_off--><a class="act" data-inquire href="mailto:colecalfee@gmail.com?subject=Work%2001">Inquire</a><!--/email_off--></span>
+</figcaption>
+</figure>
+</div>
+<div class="screen">
+<figure class="fig piece">
+<div class="slot" style="--r:4/5" aria-hidden="true"></div>
+<figcaption>
+<span>Work 02</span>
+<span class="sale"><span class="price" hidden></span><button type="button" class="act" data-buy hidden>Purchase</button><!--email_off--><a class="act" data-inquire href="mailto:colecalfee@gmail.com?subject=Work%2002">Inquire</a><!--/email_off--></span>
+</figcaption>
+</figure>
+</div>
+<div class="screen">
+<figure class="fig piece">
+<div class="slot" style="--r:4/5" aria-hidden="true"></div>
+<figcaption>
+<span>Work 03</span>
+<span class="sale"><span class="price" hidden></span><button type="button" class="act" data-buy hidden>Purchase</button><!--email_off--><a class="act" data-inquire href="mailto:colecalfee@gmail.com?subject=Work%2003">Inquire</a><!--/email_off--></span>
+</figcaption>
+</figure>
+</div>
+<div class="screen">
+<figure class="fig piece">
+<div class="slot" style="--r:4/5" aria-hidden="true"></div>
+<figcaption>
+<span>Work 04</span>
+<span class="sale"><span class="price" hidden></span><button type="button" class="act" data-buy hidden>Purchase</button><!--email_off--><a class="act" data-inquire href="mailto:colecalfee@gmail.com?subject=Work%2004">Inquire</a><!--/email_off--></span>
+</figcaption>
+</figure>
+</div>
+<div class="screen">
+<figure class="fig piece">
+<div class="slot" style="--r:4/5" aria-hidden="true"></div>
+<figcaption>
+<span>Work 05</span>
+<span class="sale"><span class="price" hidden></span><button type="button" class="act" data-buy hidden>Purchase</button><!--email_off--><a class="act" data-inquire href="mailto:colecalfee@gmail.com?subject=Work%2005">Inquire</a><!--/email_off--></span>
+</figcaption>
+</figure>
+</div>
+<div class="screen">
+<figure class="fig piece">
+<div class="slot" style="--r:4/5" aria-hidden="true"></div>
+<figcaption>
+<span>Work 06</span>
+<span class="sale"><span class="price" hidden></span><button type="button" class="act" data-buy hidden>Purchase</button><!--email_off--><a class="act" data-inquire href="mailto:colecalfee@gmail.com?subject=Work%2006">Inquire</a><!--/email_off--></span>
+</figcaption>
+</figure>
+</div>
+</div>
+<nav class="go end" aria-label="Site, end of page">
+<a href="/available/">Available</a><a href="/index/">Index</a><a href="/info/">Contact</a><a href="/">Home</a><button type="button" class="cwt"><span class="d">Dark</span><span class="l">Light</span></button></nav>
+</main>
+<script type="module" src="/js/available.js"></script>
+
+<script>
+(function(){
+  var r=document.documentElement,m=document.querySelector('meta[name="theme-color"]'),bg={paper:"#f8f8f6",earth:"#473931"};
+  function set(c,save){
+    c=c==="earth"?"earth":"paper";
+    if(c==="earth")r.dataset.colorway=c;else delete r.dataset.colorway;
+    if(m)m.setAttribute("content",bg[c]);
+    if(save)try{localStorage.setItem("colorway",c)}catch(e){}
+  }
+  function stored(){try{return localStorage.getItem("colorway")}catch(e){}}
+  [].forEach.call(document.querySelectorAll(".cwt"),function(b){b.addEventListener("click",function(){set(r.dataset.colorway==="earth"?"paper":"earth",true)})});
+  addEventListener("storage",function(e){if(e.key==="colorway")set(e.newValue)});
+  addEventListener("pageshow",function(){set(stored())});
+  set(stored());
+})();
+</script>
+
+<script>
+document.querySelectorAll('a[data-vimeo]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var f=document.createElement('iframe');f.src='https://player.vimeo.com/video/'+a.dataset.vimeo+'?autoplay=1&dnt=1';f.allow='autoplay; fullscreen; picture-in-picture';f.allowFullscreen=true;f.title=a.textContent.trim()||'Video';f.style.aspectRatio=a.style.aspectRatio;a.replaceWith(f)})});
+</script>
+</body>
+</html>

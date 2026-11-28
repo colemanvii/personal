@@ -35,7 +35,7 @@ pieces:
 <figcaption>
 <span>{{ p.title }}</span>
 <span>{{ p.medium }}, {{ p.size }}</span>
-<span class="sale"><span class="price" hidden></span><button type="button" class="act" data-buy hidden>Purchase</button><!--email_off--><a class="act" data-inquire href="mailto:{{ site.email }}?subject={{ p.title | urlencode }}">Inquire</a><!--/email_off--></span>
+{% include "sale-row.njk" %}
 </figcaption>
 </figure>
 {%- endfor %}

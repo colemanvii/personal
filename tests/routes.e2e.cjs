@@ -7,12 +7,12 @@ const ATTEMPTS = Number(process.env.ROUTES_ATTEMPTS || 1);
 const RETRY_MS = Number(process.env.ROUTES_RETRY_MS || 0);
 
 // "/" is the landing page; the portfolio index lives at /index/ (PR #52).
-const ok = ["/", "/index/", "/available/", "/info/", "/sitemap.xml", "/robots.txt", "/favicon.svg"];
+const ok = ["/", "/index/", "/collection-001/", "/available/", "/info/", "/sitemap.xml", "/robots.txt", "/favicon.svg"];
 for (const slug of fs.readdirSync("site/work")) ok.push(`/work/${slug}/`);
 // Legacy portfolio paths lead to the index at /index/, with or without a trailing
 // slash and for anything beneath them.
 const moved = {
-  "/index": "/index/", "/info": "/info/", "/available": "/available/",
+  "/index": "/index/", "/info": "/info/", "/available": "/available/", "/collection-001": "/collection-001/",
   "/paintings": "/available/", "/paintings/": "/available/", "/shop": "/available/", "/shop/": "/available/",
   "/projects/kashus-culpepper/": "/work/kashus-culpepper/", "/projects/scout-motors/": "/work/scout-motors/",
   "/projects/the-cowboyer/": "/work/the-cowboyer/",

@@ -1,5 +1,6 @@
-/* Available: live price and one-click checkout from Shopify.
- * Without Shopify (offline, blocked, sold), each work keeps its Inquire link. */
+/* Available and Collection 001: live price and one-click checkout from Shopify.
+ * Each .piece with a data-handle is matched to the Shopify product of that handle.
+ * Without Shopify (offline, blocked, not yet published), each work keeps its Inquire link. */
 import { fetchProducts, priceLabel, storefront } from "./storefront.js";
 
 const pieces = [...document.querySelectorAll(".piece[data-handle]")];

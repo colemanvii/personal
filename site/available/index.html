@@ -134,6 +134,15 @@ max-height: calc(100svh - 2 * var(--pad) - var(--cap));
 .piece .sale { display: flex; flex-wrap: wrap; align-items: center; column-gap: 20px; min-height: var(--tap); }
 .piece .act { display: inline-flex; align-items: center; min-height: var(--tap); text-transform: uppercase; }
 .piece .price { font-variant-numeric: tabular-nums; }
+.piece [hidden] { display: none; }
+.coll .screen { container-type: inline-size; }
+.slot {
+position: relative;
+aspect-ratio: var(--r);
+width: min(100cqw, calc((100vh - 2 * var(--pad) - 104px) * var(--r)));
+width: min(100cqw, calc((100svh - 2 * var(--pad) - 104px) * var(--r)));
+}
+.slot::before { content: ""; position: absolute; inset: 0; border: 1px solid currentColor; opacity: 0.25; }
 @media (max-width: 1023px) {
 .col, .about, .media, .go.end { padding-left: max(var(--pad), env(safe-area-inset-left)); padding-right: max(var(--pad), env(safe-area-inset-right)); }
 .go.end { padding-bottom: max(var(--pad), env(safe-area-inset-bottom)); }

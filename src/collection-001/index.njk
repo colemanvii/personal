@@ -1,0 +1,56 @@
+---
+layout: base.njk
+title: Collection 001
+summary: "Collection 001, The Beauty of Being Alive: new work by Cole Calfee, released November 30, 2026."
+permalink: /collection-001/
+# Each piece is one screen. To fill a piece in:
+#   handle  the product's handle in Shopify (its URL name). With a handle, the live
+#           price, Purchase and Sold come from Shopify; without one, only Inquire.
+#           Until the product is published to the shop's sales channel, the piece
+#           shows Inquire, so the page can go up before the release.
+#   src     the image file, put in this folder. Until there is one, a thin outline
+#           in the work's proportions (ratio, width / height) holds its place.
+pieces:
+  - { handle: "", title: "Work 01", medium: "", size: "", src: "", alt: "", ratio: "4/5" }
+  - { handle: "", title: "Work 02", medium: "", size: "", src: "", alt: "", ratio: "4/5" }
+  - { handle: "", title: "Work 03", medium: "", size: "", src: "", alt: "", ratio: "4/5" }
+  - { handle: "", title: "Work 04", medium: "", size: "", src: "", alt: "", ratio: "4/5" }
+  - { handle: "", title: "Work 05", medium: "", size: "", src: "", alt: "", ratio: "4/5" }
+  - { handle: "", title: "Work 06", medium: "", size: "", src: "", alt: "", ratio: "4/5" }
+---
+{%- set go -%}
+<a href="/available/">Available</a><a href="/index/">Index</a><a href="/info/">Contact</a><a href="/">Home</a>{% include "colorway-button.njk" %}
+{%- endset -%}
+<main id="main" class="split coll">
+<header class="about">
+<div>
+<h1>Collection 001</h1>
+<p>The Beauty of Being Alive</p>
+<dl class="meta"><dt>Release</dt><dd>November 30, 2026</dd><dt>Works</dt><dd>{{ pieces.length }}</dd></dl>
+<p>Purchase opens a secure Shopify checkout. To ask about a work, use Inquire.</p>
+<nav class="go" aria-label="Site">{{ go | safe }}</nav>
+</div>
+</header>
+<div class="media">
+{%- for p in pieces %}
+<div class="screen">
+<figure class="fig piece"{% if p.handle %} data-handle="{{ p.handle }}"{% endif %}>
+{%- if p.src %}
+{% picture p.src, p.alt, "(min-width: 1024px) 64vw, (min-width: 700px) calc(100vw - 48px), calc(100vw - 32px)", loop.first %}
+{%- else %}
+<div class="slot" style="--r:{{ p.ratio or '4/5' }}" aria-hidden="true"></div>
+{%- endif %}
+<figcaption>
+<span>{{ p.title }}</span>
+{%- if p.medium or p.size %}
+<span>{{ [p.medium, p.size] | select | join(", ") }}</span>
+{%- endif %}
+{% include "sale-row.njk" %}
+</figcaption>
+</figure>
+</div>
+{%- endfor %}
+</div>
+<nav class="go end" aria-label="Site, end of page">{{ go | safe }}</nav>
+</main>
+<script type="module" src="/js/available.js"></script>

@@ -15,6 +15,7 @@ to `site/`, which is what Cloudflare Pages publishes.
 | `/` | `src/landing.njk`: the landing page, one stationary viewport (see Permanent requirements) |
 | `/index/` | `src/index.njk`: the index of every work |
 | `/work/<name>/` | `src/work/<name>/index.md`, one per work |
+| `/collection-001/` | `src/collection-001/index.njk`: Collection 001, The Beauty of Being Alive (released November 30, 2026). Each work's Shopify handle and image are set in its front matter; a work with no image yet shows a thin outline in its place |
 | `/available/` | `src/available/index.njk`: paintings for sale (live price and checkout from Shopify) |
 | `/info/` | `src/info/index.njk`: Contact, one stationary viewport, styled inline like `/` |
 | `/404.html`, `/sitemap.xml`, `/robots.txt` | `src/` |
