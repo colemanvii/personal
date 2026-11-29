@@ -4,7 +4,8 @@ name: Site QA
 # Every change checks that site/ matches src/, tests every page in a real
 # browser at phone, tablet and desktop widths, holds the home page to one
 # stationary viewport (a permanent requirement), checks routing under
-# Cloudflare's own Pages server, and finally checks the real deployment.
+# Cloudflare's own Pages server, and finally checks the real deployment: its routing,
+# and that it serves exactly what a fresh build of src/ produces.
 
 on:
   push:
@@ -106,7 +107,7 @@ jobs:
 
   deployed:
     name: Routing on the real Cloudflare deployment
-    needs: [build, browser, routing]
+    needs: [build, routing]
     if: github.event_name != 'workflow_dispatch'
     runs-on: ubuntu-24.04
     timeout-minutes: 25
@@ -146,3 +147,15 @@ jobs:
           ROUTES_ATTEMPTS: "10"
           ROUTES_RETRY_MS: "30000"
         run: node tests/routes.e2e.cjs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: ${{ steps.pages.outputs.url }} serves exactly what src/ builds
+        env:
+          BASE_URL: ${{ steps.pages.outputs.url }}
+          DEPLOYED_ATTEMPTS: "10"
+          DEPLOYED_RETRY_MS: "30000"
+        run: node tests/deployed.e2e.cjs

@@ -68,14 +68,17 @@ function checkCss() {
           const b = i.getBoundingClientRect();
           return { src: i.getAttribute("src"), w: b.width, h: b.height };
         });
-        const screens = [...document.querySelectorAll(".screen")].map(s => {
+        // Paintings plates (src/_includes/plates.njk): one screen shows at a time, 64px shorter than
+        // the viewport on a large screen to leave room for the previous/next controls.
+        const plates = document.documentElement.classList.contains("plates-on");
+        const screens = [...document.querySelectorAll(".screen")].filter(s => !s.hidden).map(s => {
           const b = s.getBoundingClientRect(), c = s.firstElementChild.getBoundingClientRect();
           return { h: b.height, top: c.top - b.top, bottom: b.bottom - c.bottom };
         });
         const about = document.querySelector(".about > div");
         const ab = about && about.getBoundingClientRect();
         const theme = document.querySelector('meta[name="theme-color"]')?.content;
-        return { vw, vh, sh: de.scrollHeight, sw: de.scrollWidth, imgs, screens, about: ab && { top: ab.top, bottom: ab.bottom }, sticky: about && getComputedStyle(about.parentElement).position, theme };
+        return { plates, vw, vh, sh: de.scrollHeight, sw: de.scrollWidth, imgs, screens, about: ab && { top: ab.top, bottom: ab.bottom }, sticky: about && getComputedStyle(about.parentElement).position, theme };
       });
       if (r.sw > r.vw) fail(where, `scrolls sideways by ${r.sw - r.vw}px`);
       if (r.theme !== "#f8f8f6") fail(where, `theme-color ${r.theme}`);
@@ -86,7 +89,8 @@ function checkCss() {
       }
       if (desktop) {
         for (const [n, s] of r.screens.entries()) {
-          if (Math.abs(s.h - r.vh) > 1) fail(where, `screen ${n + 1} is ${s.h}px, not one ${r.vh}px viewport`);
+          const want = r.plates ? r.vh - 64 : r.vh;
+          if (Math.abs(s.h - want) > 1) fail(where, `screen ${n + 1} is ${s.h}px, not ${want}px (one ${r.vh}px viewport${r.plates ? " less the plate controls" : ""})`);
           if (Math.abs(s.top - s.bottom) > 2) fail(where, `screen ${n + 1} is not centred (${s.top} above, ${s.bottom} below)`);
         }
         if (r.about && (r.about.top < 0 || r.about.bottom > r.vh)) fail(where, "the text beside the media does not fit the viewport");

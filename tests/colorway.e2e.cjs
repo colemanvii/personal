@@ -4,7 +4,8 @@
 //
 // On every page, at desktop and phone sizes:
 //   - the default colourway is unchanged, and the switch is one word in the page's row of
-//     links: DARK, or LIGHT once the page is brown;
+//     links: DARK, or LIGHT once the page is brown; on the home page it is instead a bitmap
+//     sun (moon once brown) fixed in the bottom-right corner (.pixel-theme);
 //   - choosing the other colourway recolours the page and changes nothing else: every
 //     element keeps its exact position and size, and the page its exact scroll size;
 //   - the choice is remembered (localStorage) on the next page and after a reload,
@@ -52,7 +53,7 @@ const layout = () => ({
   sw: document.documentElement.scrollWidth,
   sh: document.documentElement.scrollHeight,
   // The switch's two words trade places inside it; everything else, the switch included, must not move.
-  boxes: [...document.body.querySelectorAll("*")].filter(e => !e.matches(".cwt span") && e.getClientRects().length).map(e => { const b = e.getBoundingClientRect(); return [e.tagName, b.x + scrollX, b.y + scrollY, b.width, b.height].join(); }),
+  boxes: [...document.body.querySelectorAll("*")].filter(e => !e.closest(".cwt span") && e.getClientRects().length).map(e => { const b = e.getBoundingClientRect(); return [e.tagName, b.x + scrollX, b.y + scrollY, b.width, b.height].join(); }),
 });
 
 (async () => {
@@ -73,18 +74,22 @@ const layout = () => ({
         fg: getComputedStyle(document.body).color,
         theme: document.querySelector('meta[name="theme-color"]')?.content,
         attr: document.documentElement.dataset.colorway || "paper",
-        word: [...document.querySelectorAll(".cwt")].filter(b => b.offsetParent).map(b => b.innerText.trim()).join(),
+        // Which of the switch's two states is showing: .d (DARK, or the sun) or .l (LIGHT, or the moon).
+        word: [...document.querySelectorAll(".cwt")].filter(b => b.getClientRects().length).map(b => [...b.children].find(c => getComputedStyle(c).display !== "none")?.classList.contains("l") ? "LIGHT" : "DARK").join(),
+        text: [...document.querySelectorAll(".cwt:not(.pixel-theme)")].filter(b => b.getClientRects().length).map(b => b.innerText.trim()).join(),
       }));
       const toggle = page.locator(".cwt").filter({ visible: true }).first();
       // default
       let s = await read();
       if (s.bg !== rgb(cw.paper.bg) || s.fg !== rgb(cw.paper.fg)) fail(where, `default colourway is ${s.fg} on ${s.bg}`);
-      if (!/^DARK(,DARK)*$/.test(s.word)) fail(where, `the switch reads "${s.word}", not DARK`);
-      const sw = await page.locator(".cwt").evaluateAll(bs => bs.filter(b => b.offsetParent).map(b => {
+      if (!/^DARK(,DARK)*$/.test(s.word)) fail(where, `the switch shows ${s.word}, not DARK`);
+      if (s.text && !/^DARK(,DARK)*$/.test(s.text)) fail(where, `the switch reads "${s.text}", not DARK`);
+      const sw = await page.locator(".cwt").evaluateAll(bs => bs.filter(b => b.getClientRects().length).map(b => {
         const r = b.getBoundingClientRect(), row = b.parentElement;
-        return { h: r.height, inRow: row.tagName === "NAV" && row === b.closest("nav"), last: row.lastElementChild === b };
+        const corner = b.classList.contains("pixel-theme") && getComputedStyle(b).position === "fixed" && innerWidth - r.right < 48 && innerHeight - r.bottom < 48 && !!b.getAttribute("aria-label");
+        return { h: r.height, corner, inRow: row.tagName === "NAV" && row === b.closest("nav"), last: row.lastElementChild === b };
       }));
-      if (!sw.length || !sw.every(b => b.inRow && b.last)) fail(where, "the switch should be the last word of the page's link row");
+      if (!sw.length || !sw.every(b => b.corner || (b.inRow && b.last))) fail(where, "the switch should be the last word of the page's link row, or the labelled icon in the bottom-right corner");
       if (opts.isMobile && sw.some(b => b.h < 44)) fail(where, "switch tap target under 44px");
       const before = await page.evaluate(layout);
       // switch
@@ -92,7 +97,8 @@ const layout = () => ({
       s = await read();
       if (s.bg !== rgb(cw.earth.bg) || s.fg !== rgb(cw.earth.fg)) fail(where, `alternate colourway is ${s.fg} on ${s.bg}`);
       if (s.theme !== cw.earth.bg) fail(where, `theme-color ${s.theme} after switching`);
-      if (!/^LIGHT(,LIGHT)*$/.test(s.word)) fail(where, `the switch reads "${s.word}" on brown, not LIGHT`);
+      if (!/^LIGHT(,LIGHT)*$/.test(s.word)) fail(where, `the switch shows ${s.word} on brown, not LIGHT`);
+      if (s.text && !/^LIGHT(,LIGHT)*$/.test(s.text)) fail(where, `the switch reads "${s.text}" on brown, not LIGHT`);
       const after = await page.evaluate(layout);
       if (before.sw !== after.sw || before.sh !== after.sh) fail(where, "switching colourway changed the page size");
       const moved = before.boxes.filter((b, i) => b !== after.boxes[i]);

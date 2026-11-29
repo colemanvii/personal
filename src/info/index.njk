@@ -56,6 +56,10 @@ nav a{display:inline-flex;align-items:center;min-height:44px}
 a:hover{text-decoration:underline;text-underline-offset:4px}
 a:focus-visible{outline:1px solid currentColor;outline-offset:4px}
 @media(max-width:600px){main{padding:16px;gap:12px}.bio{gap:9px}nav{column-gap:20px}}
+.note{display:grid;gap:8px}.note label{margin-top:4px}.note input,.note textarea,.note button{font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:0;padding:9px;min-width:0}.note textarea{resize:vertical}.note button{justify-self:start;cursor:pointer;padding:10px 16px}.note button:hover{background:var(--ink);color:var(--paper)}.note-help{font-size:11px;opacity:.75}
+.note input,.note textarea{background:#fff;color:#171717;border-color:#918a80;caret-color:#E94D01} [data-colorway="earth"] .note input,[data-colorway="earth"] .note textarea{background:#E9E1D6;color:#473930;border-color:#E9E1D6}
+main{width:min(100%,60ch)}.note{gap:10px}.note-bottom{display:flex;align-items:center;gap:16px}.note-bottom input{flex:1;width:0}.note-bottom button{border:0;padding:10px 0;color:#E94D01;background:none;white-space:nowrap}.note-bottom button:hover{background:none;color:#E94D01;text-decoration:underline}.note textarea{min-height:160px}.note input::placeholder,.note textarea::placeholder{color:#777;opacity:1}
+.birth-year{font:inherit;text-transform:none;opacity:.65;white-space:nowrap}
 </style>
 {% include "colorway-head.njk" %}
 <link rel="dns-prefetch" href="//ex-tangerina.com">
@@ -63,12 +67,10 @@ a:focus-visible{outline:1px solid currentColor;outline-offset:4px}
 </head>
 <body>
 <main id="main">
-<h1>{{ site.name }}</h1>
-<div class="bio">
-<p>I lead brand, marketing and business development at Freeman General Contracting, a hospitality builder based in Atlanta.</p>
-<p>I also run <a class="tangerine-link" href="https://ex-tangerina.com/">Tangerine</a>, an independent creative studio working with artists and brands.</p>
-</div>
-<nav aria-label="Contact and navigation"><a href="mailto:{{ site.email }}">EMAIL</a><a href="{{ site.instagram.url }}" rel="noopener">INSTAGRAM</a><a href="/index/">INDEX</a><a href="/">HOME</a>{% include "colorway-button.njk" %}</nav>
+<h1>{{ site.name }} <span class="birth-year">(b. 1994)</span></h1>
+<p>Leave me a note.</p>
+<form class="note" id="note"><textarea id="message" name="message" rows="8" aria-label="Your note" placeholder="Dear Cole," required></textarea><div class="note-bottom"><input id="reply" name="reply" type="email" autocomplete="email" aria-label="Your email" placeholder="Your email" required><button type="submit" title="Continue in your email app">SEND →</button></div></form><script>document.getElementById('note').addEventListener('submit',function(e){e.preventDefault();const f=new FormData(this);location.href='mailto:{{ site.email }}?subject='+encodeURIComponent('A note')+'&body='+encodeURIComponent(f.get('message')+'\n\n'+f.get('reply'))})</script>
+<nav aria-label="Contact and navigation"><a href="{{ site.instagram.url }}" rel="noopener">INSTAGRAM</a><a href="/index/">INDEX</a><a href="/">HOME</a>{% include "colorway-button.njk" %}</nav>
 </main>
 {% include "colorway-toggle.njk" %}
 </body>

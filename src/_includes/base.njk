@@ -40,5 +40,9 @@ document.querySelectorAll('a[data-vimeo]').forEach(function(a){a.addEventListene
 {%- if site.analyticsToken %}
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"{{ site.analyticsToken }}"}'></script>
 {%- endif %}
+{%- if plates %}
+{% include "plates.njk" %}</body>
+{%- else %}
 </body>
+{%- endif %}
 </html>

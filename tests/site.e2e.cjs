@@ -39,7 +39,8 @@ function pages() {
       await page.waitForTimeout(300);
       const r = await page.evaluate(() => {
         const overflow = document.documentElement.scrollWidth - innerWidth;
-        const imgs = [...document.images].map(i => ({ src: i.currentSrc || i.src, ok: i.complete && i.naturalWidth > 0, alt: i.getAttribute("alt") }));
+        // Images in a hidden paintings plate (src/_includes/plates.njk) load when the plate is shown; checked below.
+        const imgs = [...document.images].filter(i => !i.closest("[hidden]")).map(i => ({ src: i.currentSrc || i.src, ok: i.complete && i.naturalWidth > 0, alt: i.getAttribute("alt") }));
         const offsite = imgs.filter(i => !i.src.startsWith(location.origin)).map(i => i.src);
         const small = [...document.querySelectorAll("a, button")].filter(el => {
           const b = el.getBoundingClientRect(), s = getComputedStyle(el);
@@ -50,6 +51,19 @@ function pages() {
       });
       if (r.overflow > 0) fail(where, `scrolls sideways by ${r.overflow}px`);
       if (r.broken.length) fail(where, `broken images ${r.broken.join(", ")}`);
+      // Paintings plates: step through every plate with the next control; each one's images must load.
+      const plates = await page.locator(".plate-controls button").count();
+      if (plates) {
+        const total = await page.locator(".media > .screen").count();
+        for (let n = 1; n < total; n++) {
+          await page.locator(".plate-controls button").last().click();
+          await page.waitForFunction(() => [...document.querySelectorAll(".media > .screen:not([hidden]) img")].every(i => i.complete), null, { timeout: 15000 }).catch(() => {});
+          const bad = await page.evaluate(() => [...document.querySelectorAll(".media > .screen:not([hidden]) img")].filter(i => !(i.complete && i.naturalWidth > 0)).map(i => i.currentSrc || i.src));
+          if (bad.length) fail(where, `plate ${n + 1}: broken images ${bad.join(", ")}`);
+        }
+        const shown = await page.locator(".media > .screen:not([hidden])").count();
+        if (shown !== 1) fail(where, `${shown} plates shown at once, not 1`);
+      }
       if (r.noAlt.length) fail(where, `images without alt ${r.noAlt.join(", ")}`);
       if (r.offsite.length) fail(where, `hotlinked images ${r.offsite.join(", ")}`);
       if (w < 1024 && r.small.length) fail(where, `tap targets under 44px: ${r.small.join(" | ")}`);

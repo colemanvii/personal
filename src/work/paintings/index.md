@@ -7,6 +7,8 @@ client: "Independent"
 featured: false
 order: 11
 draft: false
+# Shows one plate at a time with previous/next controls (src/_includes/plates.njk).
+plates: true
 see:
   label: "Available now"
   href: "/available/"

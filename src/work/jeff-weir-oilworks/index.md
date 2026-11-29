@@ -1,7 +1,7 @@
 ---
 title: "Jeff Weir Oilworks"
 year: "2025"
-disciplines: ["Painting"]
+disciplines: ["Intern"]
 role: "Apprentice"
 link:
   label: "Jeff Weir Oilworks"
