@@ -16,7 +16,7 @@ to `site/`, which is what Cloudflare Pages publishes.
 | `/index/` | `src/index.njk`: the index of every work |
 | `/work/<name>/` | `src/work/<name>/index.md`, one per work |
 | `/available/` | `src/available/index.njk`: paintings for sale (live price and checkout from Shopify) |
-| `/info/` | `src/info/index.njk`: About: biography, Substack, Instagram and contact form, styled inline like `/` |
+| `/info/` | `src/info/index.njk`: About: short biography, Substack, Instagram and email link, styled inline like `/` |
 | `/404.html`, `/sitemap.xml`, `/robots.txt` | `src/` |
 
 Site-wide settings (email, Instagram, location, the discipline list,
