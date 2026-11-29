@@ -16,7 +16,7 @@ to `site/`, which is what Cloudflare Pages publishes.
 | `/index/` | `src/index.njk`: the index of every work |
 | `/work/<name>/` | `src/work/<name>/index.md`, one per work |
 | `/available/` | `src/available/index.njk`: paintings for sale (live price and checkout from Shopify) |
-| `/info/` | `src/info/index.njk`: Contact, one stationary viewport, styled inline like `/` |
+| `/info/` | `src/info/index.njk`: About: biography, Substack, Instagram and contact form, styled inline like `/` |
 | `/404.html`, `/sitemap.xml`, `/robots.txt` | `src/` |
 
 Site-wide settings (email, Instagram, location, the discipline list,
@@ -37,6 +37,8 @@ Safari, Chrome and mobile browsers, the home page must:
 - have no entrance animation and no layout shift, including when the web font loads late;
 - stay accessible when zoomed: if enlarged text no longer fits, the page scrolls and
   nothing is cut off.
+
+The homepage has exactly two primary links, INDEX and ABOUT, with the orange FOR SALE link below. Writing and Instagram live on ABOUT, not on the homepage.
 
 How the current page meets it (`src/landing.njk`):
 
