@@ -1,0 +1,3 @@
+# Collection 001 checkout release
+
+2026-11-29: reuse existing tokenless Storefront API client for direct single-print Shopify checkout from artwork detail. Initially allowlist Dooley, variant 47283286704285, active, inventory 45 against edition of 50 at admin check. Other listings remain inquiry-only pending edition ledger, rights, and sellable inventory. Shopify storefront product and exact variant must be available, and price is read live. Recheck before cart creation. Preserve inquiry fallback. No inventory or product status changes. Shop Pay/payment options depend on Shopify configuration. Browser checkout and Cloudflare production still require verification.
