@@ -16,6 +16,7 @@ export default function (eleventyConfig) {
   // Only the template formats are templates; image files beside them are inputs to the pipeline.
   eleventyConfig.setTemplateFormats(["njk", "md"]);
   eleventyConfig.addPassthroughCopy({ "src/assets/fonts": "fonts" });
+  eleventyConfig.addPassthroughCopy({ "src/assets/collection-images": "collection-images" });
   eleventyConfig.addPassthroughCopy({ "src/assets/js": "js" });
   eleventyConfig.addPassthroughCopy({ "src/assets/share.jpg": "share.jpg" });
   // Home-screen and app icons (apple-touch-icon, icon-192/512) and favicon.ico are kept
