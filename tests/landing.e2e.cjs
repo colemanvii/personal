@@ -47,7 +47,7 @@ function checkCss() {
   if (JSON.stringify(links) !== JSON.stringify([["/index/", "Index"], ["/info/", "About"]])) fail("Navigation", "expected only Index and About");
   if (!/<\/nav><a class="sale" href="\/available\/"><span>For sale<\/span><\/a>/.test(html)) fail("Navigation", "For sale must sit below the primary navigation");
   const info = fs.readFileSync("site/info/index.html", "utf8");
-  if (!info.includes('class="bio"') || !info.includes("I lead brand, marketing, and business development") || !info.includes("https://colecalfee.substack.com/") || !info.includes("https://www.instagram.com/colecalfee/")) fail("About", "bio and both social links must be present");
+  if (!info.includes('class="bio"') || !info.includes("I lead brand, marketing and business development") || !info.includes("I like art, good design and good places.") || !info.includes("https://colecalfee.substack.com/") || !info.includes("https://www.instagram.com/colecalfee/")) fail("About", "bio and both social links must be present");
   if (/<form\b/.test(info) || !info.includes("mailto:")) fail("About", "use a simple email link, not a contact form");
   const css = (html.match(/<style>([\s\S]*?)<\/style>/) || [])[1] || "";
   const rule = sel => (css.match(new RegExp(`(?:^|\\})\\s*${sel}\\s*\\{([^}]*)\\}`, "m")) || [])[1] || "";
