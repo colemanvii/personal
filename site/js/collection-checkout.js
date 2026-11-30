@@ -1,14 +1,11 @@
-/* An ordinary Shopify checkout link works without a script. Refresh its price and eligibility when the public storefront answers. */
-import {fetchProducts,formatMoney} from "./storefront.js";
-const dialog=document.querySelector("#art-detail"),variantId="gid://shopify/ProductVariant/47283286704285";
-let result;
-function refresh(){
- for(const link of document.querySelectorAll(".purchase")){
-  if(result===undefined)continue;
-  const variant=result?.variants?.nodes?.find(v=>v.id===variantId&&v.availableForSale);
-  if(!result?.availableForSale||!variant){link.hidden=true;continue}
-  link.textContent=formatMoney(variant.price)+" · Purchase";link.setAttribute("aria-label","Purchase Dooley for "+formatMoney(variant.price));link.hidden=false;
- }
-}
-dialog.addEventListener("artwork-open",refresh);
-fetchProducts(["dooley"]).then(products=>{result=products.get("dooley");refresh()}).catch(()=>{});
+import {fetchProducts,formatMoney,SHOP_DOMAIN} from "./storefront.js";
+const sections=[...document.querySelectorAll(".screen[data-shop-handle]")],detail=document.querySelector("#art-detail"),bagDialog=document.querySelector("#bag"),bagOpen=document.querySelector("#bag-open"),lines=document.querySelector("#bag-lines"),message=document.querySelector("#bag-message"),checkout=document.querySelector("#bag-checkout"),total=document.querySelector("#bag-total");
+const products=new Map(),eligible=new Map();let bag={};
+try{bag=JSON.parse(localStorage.getItem("collection-bag-v1")||"{}")||{}}catch{}
+for(const s of sections){const handle=s.dataset.shopHandle;if(s.dataset.releaseReady==="true"){const link=s.querySelector(".purchase");eligible.set(handle,{id:s.dataset.variant,title:s.querySelector(".worktitle").textContent,price:{amount:link.textContent.match(/\$([\d.]+)/)[1],currencyCode:"USD"}})}}
+function persist(){try{localStorage.setItem("collection-bag-v1",JSON.stringify(bag))}catch{}}
+function renderBag(){lines.replaceChildren();let count=0,sum=0,currency="USD";const cart=[];for(const [handle,raw] of Object.entries(bag)){const p=eligible.get(handle),qty=Math.max(0,Math.min(10,Math.floor(Number(raw)||0)));if(!p||!qty)continue;count+=qty;sum+=Number(p.price.amount)*qty;currency=p.price.currencyCode;cart.push(p.id+":"+qty);const row=document.createElement("div");row.className="bag-line";const name=document.createElement("span");name.textContent=p.title+" × "+qty;const price=document.createElement("span");price.textContent=formatMoney({...p.price,amount:String(Number(p.price.amount)*qty)});const remove=document.createElement("button");remove.type="button";remove.textContent="Remove";remove.onclick=()=>{delete bag[handle];persist();renderBag()};row.append(name,price,remove);lines.append(row)}bagOpen.textContent="Bag ("+count+")";message.textContent=count?"Shipping and tax calculated at checkout.":"Your bag is empty.";total.textContent=count?formatMoney({amount:String(sum),currencyCode:currency}):"";checkout.hidden=!count;if(count)checkout.href="https://"+SHOP_DOMAIN+"/cart/"+cart.join(",");}
+function update(root,handle){const p=eligible.get(handle),link=root.querySelector(".purchase"),add=root.querySelector(".add-bag"),status=root.querySelector(".sale-status");if(!link||!add||!status)return;link.hidden=!p;add.hidden=!p;status.hidden=!!p;if(p){link.href="https://"+SHOP_DOMAIN+"/cart/"+p.id+":1";link.textContent=formatMoney(p.price)+" · Buy";link.setAttribute("aria-label","Buy "+p.title);add.onclick=()=>{bag[handle]=Math.min(10,(Number(bag[handle])||0)+1);persist();renderBag();if(detail.open)detail.close();if(!bagDialog.open)bagDialog.showModal()}}else{status.textContent="Not currently available";add.onclick=null}}
+function refresh(){for(const s of sections)update(s,s.dataset.shopHandle);if(detail.open)update(detail,detail.dataset.shopHandle);renderBag()}
+bagOpen.onclick=()=>{renderBag();bagDialog.showModal()};document.querySelector("#bag-close").onclick=()=>bagDialog.close();detail.addEventListener("artwork-open",()=>update(detail,detail.dataset.shopHandle));refresh();
+fetchProducts([...new Set(sections.map(s=>s.dataset.shopHandle))]).then(result=>{for(const s of sections){const h=s.dataset.shopHandle,p=result.get(h);products.set(h,p);if(s.dataset.releaseReady!=="true")continue;const v=p?.variants?.nodes?.find(v=>v.id==="gid://shopify/ProductVariant/"+s.dataset.variant&&v.availableForSale);if(p?.availableForSale&&v){eligible.set(h,{id:s.dataset.variant,title:p.title,price:v.price})}else{eligible.delete(h)}}refresh()}).catch(()=>{ /* Shopify cart permalinks remain available for explicitly released inventory. */ });
