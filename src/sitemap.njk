@@ -9,7 +9,9 @@ eleventyExcludeFromCollections: true
 {%- for w in collections.works %}{% if w | hasPage %}
 <url><loc>{{ site.url }}{{ w.url }}</loc></url>
 {%- endif %}{% endfor %}
-<url><loc>{{ site.url }}/available/</loc></url>
-<url><loc>{{ site.url }}/collection-001/</loc></url>
+<url><loc>{{ site.url }}/prints/</loc></url>
+{%- for w in prints.works %}
+<url><loc>{{ site.url }}/prints/{{ w.slug }}/</loc></url>
+{%- endfor %}
 <url><loc>{{ site.url }}/info/</loc></url>
 </urlset>

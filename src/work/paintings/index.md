@@ -5,7 +5,7 @@ disciplines: ["Painting"]
 role: "Original works"
 client: "Independent"
 featured: false
-order: 11
+order: 1
 draft: false
 # Shows one plate at a time with previous/next controls (src/_includes/plates.njk).
 plates: true

@@ -7,13 +7,17 @@ const ATTEMPTS = Number(process.env.ROUTES_ATTEMPTS || 1);
 const RETRY_MS = Number(process.env.ROUTES_RETRY_MS || 0);
 
 // "/" is the landing page; the portfolio index lives at /index/ (PR #52).
-const ok = ["/", "/index/", "/available/", "/info/", "/sitemap.xml", "/robots.txt", "/favicon.svg"];
+const ok = ["/", "/index/", "/prints/", "/info/", "/sitemap.xml", "/robots.txt", "/favicon.svg"];
 for (const slug of fs.readdirSync("site/work")) ok.push(`/work/${slug}/`);
+for (const slug of fs.readdirSync("site/prints").filter(f => !f.includes("."))) ok.push(`/prints/${slug}/`);
 // Legacy portfolio paths lead to the index at /index/, with or without a trailing
 // slash and for anything beneath them.
 const moved = {
-  "/index": "/index/", "/info": "/info/", "/available": "/available/",
-  "/paintings": "/available/", "/paintings/": "/available/", "/shop": "/available/", "/shop/": "/available/",
+  "/index": "/index/", "/info": "/info/", "/prints": "/prints/",
+  // The print catalogue's earlier homes and the old shop paths lead to /prints/.
+  "/available": "/prints/", "/available/": "/prints/", "/available/red-sea/": "/prints/",
+  "/collection-001": "/prints/", "/collection-001/": "/prints/", "/collection-001/old/": "/prints/",
+  "/paintings": "/prints/", "/paintings/": "/prints/", "/shop": "/prints/", "/shop/": "/prints/",
   "/projects/kashus-culpepper/": "/work/kashus-culpepper/", "/projects/scout-motors/": "/work/scout-motors/",
   "/projects/the-cowboyer/": "/work/the-cowboyer/",
   "/projects": "/index/", "/projects/": "/index/", "/projects/old-page/": "/index/",
@@ -22,7 +26,7 @@ const moved = {
   "/photos": "/index/", "/photos/": "/index/", "/photos/old-page/": "/index/",
   "/work": "/index/", "/work/": "/index/",
 };
-const gone = ["/no-such-page/", "/work/no-such-work/", "/README.md", "/assets/s1.jpeg", "/gabe/"];
+const gone = ["/no-such-page/", "/work/no-such-work/", "/prints/no-such-print/", "/README.md", "/assets/s1.jpeg", "/gabe/"];
 
 async function check(url, want, location) {
   let last;

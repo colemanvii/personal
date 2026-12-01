@@ -5,7 +5,7 @@ disciplines: ["Photography"]
 role: "Photography"
 client: "Ronnie Hodges Performance Horses"
 featured: false
-order: 4
+order: 22
 draft: false
 media:
   - type: "image"

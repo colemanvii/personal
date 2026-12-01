@@ -5,7 +5,7 @@ disciplines: ["Editorial"]
 role: "Cover studies"
 client: "The Cowboyer"
 featured: false
-order: 20
+order: 7
 draft: false
 media:
   - type: "grid"

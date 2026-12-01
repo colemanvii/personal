@@ -5,7 +5,7 @@ disciplines: ["Photography"]
 role: "Photography"
 client: "Teton Valley Ranch"
 featured: false
-order: 5
+order: 24
 draft: false
 media:
   - type: "image"

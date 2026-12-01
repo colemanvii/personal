@@ -5,7 +5,7 @@ disciplines: ["Illustration"]
 role: "Independent work"
 client: "Independent"
 featured: false
-order: 12
+order: 2
 draft: false
 media:
   - type: "grid"

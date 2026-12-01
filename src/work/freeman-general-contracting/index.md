@@ -8,7 +8,7 @@ link:
   label: "Live website"
   href: "https://www.freemangc.com/"
 featured: true
-order: 1
+order: 4
 draft: false
 media:
   - type: "pair"

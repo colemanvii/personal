@@ -1,6 +1,7 @@
 # Cole Calfee
 
-Portfolio: creative direction, identity, web, film, editorial and music.
+A personal site: drawings, paintings, prints, photography, film, writing and design.
+Client work goes through Tangerine; the art practice is its own.
 [colecalfee.com](https://colecalfee.com)
 
 The site is static HTML built with [Eleventy](https://www.11ty.dev) from the
@@ -13,9 +14,10 @@ to `site/`, which is what Cloudflare Pages publishes.
 | URL | Source |
 | --- | --- |
 | `/` | `src/landing.njk`: the landing page, one stationary viewport (see Permanent requirements) |
-| `/index/` | `src/index.njk`: the index of every work |
+| `/index/` | `src/index.njk`: the index, an evolving record of every work, newest first after the ongoing practice |
 | `/work/<name>/` | `src/work/<name>/index.md`, one per work |
-| `/available/` | `src/available/index.njk`: paintings for sale (live price and checkout from Shopify) |
+| `/prints/` | `src/prints/index.njk`: the print catalogue: editions, originals and the archive, from `src/_data/prints.js` |
+| `/prints/<name>/` | `src/prints/work.njk`: one work in the catalogue, with Buy, Add to bag or Inquire |
 | `/info/` | `src/info/index.njk`: About: short biography, Substack, Instagram and email link, styled inline like `/` |
 | `/404.html`, `/sitemap.xml`, `/robots.txt` | `src/` |
 
@@ -38,7 +40,7 @@ Safari, Chrome and mobile browsers, the home page must:
 - stay accessible when zoomed: if enlarged text no longer fits, the page scrolls and
   nothing is cut off.
 
-The homepage has exactly two primary links, INDEX and ABOUT, with the orange FOR SALE link below. Writing and Instagram live on ABOUT, not on the homepage.
+The homepage has exactly two primary links, INDEX and ABOUT, with the orange PRINTS link below. Writing and Instagram live on ABOUT, not on the homepage.
 
 How the current page meets it (`src/landing.njk`):
 
@@ -61,7 +63,7 @@ scrolling portfolio.
 
 - **A centred column** (`/info/`, `/index/`, `/404.html`): a heading, the content, and a
   closing row of links, centred in the viewport. On a laptop or desktop the Index is one screen.
-- **Text beside media** (`/work/<name>/`, `/available/`): on a large screen the text sits
+- **Text beside media** (`/work/<name>/`, `/prints/<name>/`): on a large screen the text sits
   still in the left third while the media passes on the right, each item centred in a
   viewport of its own. On a phone the text comes first and the media follows.
 - **Every image is seen whole**: none is ever taller or wider than the viewport.
@@ -69,6 +71,33 @@ scrolling portfolio.
   a phone, a work with many images) or text is zoomed, the page scrolls.
 
 `tests/screens.e2e.cjs` enforces this at 11 desktop, tablet, phone and zoomed sizes.
+
+## Prints
+
+`/prints/` is a permanent catalogue, not a shop: every work Cole has released, holds
+or keeps in the archive, in one consistent grid. Each work sits in the same square,
+whole and at its own proportions, over the same caption: number and title, medium
+and size, edition, and its sale line.
+
+Every work is one record in `src/_data/prints.js`, which documents the fields. Record
+only verified facts (existing captions, the Shopify listing, `docs/artwork-catalog-standard.md`);
+leave anything unknown out. The status is one of:
+
+- `available`: Buy (a Shopify cart permalink, which works without JavaScript) and Add
+  to bag. `/js/prints.js` asks Shopify for the live price and availability; a sold-out
+  listing shows Sold out and stays in the catalogue, an unpublished one falls back to Inquire.
+- `inquire`: a Shopify listing exists but checkout is held (for example until the
+  edition ledger is reconciled). Inquire only.
+- `forthcoming`: announced, not released.
+- `archive`: shown, not offered.
+
+To release a held work, set its status to `available` and add its Shopify `variant`
+and listed `price`. Never change an edition's size or history here. Images may live anywhere under `src/`; artwork downloaded for the
+catalogue is in `src/prints/art/`. Use a flat scan of the artwork, not a framed mockup.
+
+`tests/prints.e2e.cjs` checks the catalogue against a Shopify fixture (it never touches
+the real shop): every work in order, every image whole and in proportion, Buy only on
+available works, sold-out and unpublished listings, the filter, and the bag.
 
 ## Add a work
 
@@ -182,8 +211,8 @@ Previews answer `X-Robots-Tag: noindex` (`src/_headers`).
 
 `src/_redirects` keeps old URLs working. Legacy portfolio paths (`/index`,
 `/projects`, `/art`, `/design`, `/photos`, `/work`, with or without a trailing slash
-and anything beneath them) lead to the index at `/index/`; `/paintings/` and `/shop/`
-lead to `/available/`; the three old project pages lead to their works. Old
+and anything beneath them) lead to the index at `/index/`; `/available/`, `/collection-001/`, `/paintings/` and
+`/shop/` lead to the print catalogue at `/prints/`; the three old project pages lead to their works. Old
 `/index/#name` links are forwarded to the work's page by a script on the index.
 `tests/routes.e2e.cjs` holds the whole contract.
 

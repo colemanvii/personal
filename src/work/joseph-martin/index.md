@@ -5,7 +5,7 @@ disciplines: ["Illustration"]
 role: "Illustration, artwork"
 client: "Joseph Martin"
 featured: false
-order: 10
+order: 17
 draft: false
 media:
   - type: "grid"

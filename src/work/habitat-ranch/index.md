@@ -5,7 +5,7 @@ disciplines: ["Photography"]
 role: "Photography"
 client: "Habitat Ranch"
 featured: false
-order: 8
+order: 10
 draft: false
 media:
   - type: "image"

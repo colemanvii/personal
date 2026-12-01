@@ -7,6 +7,6 @@ link:
   label: "Hotel Perle"
   href: "https://www.hotelperle.com/"
 featured: false
-order: 15
+order: 16
 draft: false
 ---

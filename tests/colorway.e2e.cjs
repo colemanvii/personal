@@ -24,7 +24,7 @@ const SIZES = [
 ];
 
 function pages() {
-  const list = ["/", "/info/", "/index/", "/available/", "/404.html"];
+  const list = ["/", "/info/", "/index/", "/prints/", "/prints/dooley/", "/404.html"];
   for (const slug of fs.readdirSync("site/work")) list.push(`/work/${slug}/`);
   return list;
 }

@@ -5,7 +5,7 @@ disciplines: ["Music"]
 role: "Artwork, 7 releases"
 client: "Kashus Culpepper"
 featured: true
-order: 2
+order: 5
 draft: false
 releases:
   - title: "Pour Me Out"

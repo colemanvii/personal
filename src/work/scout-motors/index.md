@@ -5,7 +5,7 @@ disciplines: ["Illustration"]
 role: "Illustration"
 client: "Scout Motors"
 featured: true
-order: 3
+order: 6
 draft: false
 media:
   - type: "grid"

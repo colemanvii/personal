@@ -7,6 +7,6 @@ link:
   label: "Musee"
   href: "https://www.museebath.com/collections/musee-for-men"
 featured: false
-order: 22
+order: 14
 draft: false
 ---

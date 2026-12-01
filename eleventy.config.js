@@ -69,8 +69,16 @@ export default function (eleventyConfig) {
     return picture(ctx, src, alt, sizes);
   });
 
+  // {% art "src/path/file.jpg", "alt", "sizes", eager %}: an artwork image by its path from the
+  // project root, so the print catalogue can show images that live beside other works.
+  eleventyConfig.addAsyncShortcode("art", async function (src, alt, sizes, eager = false) {
+    const ctx = { dir: ".", slug: "prints", first: { done: !eager } };
+    return picture(ctx, src, alt, sizes);
+  });
+
   eleventyConfig.addFilter("inlineCss", file => fs.readFileSync(file, "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s*\n\s*/g, "\n"));
   eleventyConfig.addFilter("esc", esc);
+  eleventyConfig.addFilter("money", n => Number(n).toLocaleString("en-US"));
   eleventyConfig.addFilter("year", () => new Date().getFullYear());
 
   return {

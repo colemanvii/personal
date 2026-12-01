@@ -8,7 +8,7 @@ link:
   label: "Poster Child EP"
   href: "https://open.spotify.com/album/3GNybGSzZJEuDRYojyUiPz"
 featured: false
-order: 9
+order: 11
 draft: false
 media:
   - type: "image"

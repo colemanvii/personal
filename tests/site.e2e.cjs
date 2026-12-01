@@ -13,7 +13,7 @@ const SHOTS = process.env.SCREENSHOTS;
 const WIDTHS = [[375, 667], [390, 844], [430, 932], [768, 1024], [1440, 900]];
 
 function pages() {
-  const list = ["/", "/index/", "/available/", "/info/", "/404.html"];
+  const list = ["/", "/index/", "/prints/", "/prints/dooley/", "/prints/the-rope/", "/prints/red-sea/", "/info/", "/404.html"];
   for (const slug of fs.readdirSync("site/work")) list.push(`/work/${slug}/`);
   return list;
 }
@@ -28,7 +28,7 @@ function pages() {
       const page = await browser.newPage({ viewport: { width: w, height: h }, hasTouch: w < 1024 });
       const errors = [];
       page.on("pageerror", e => errors.push(String(e)));
-      // Shopify is the one allowed third party (live price on Available).
+      // Shopify is the one allowed third party (live price and availability on Prints).
       page.on("requestfailed", r => { if (!r.url().includes("myshopify.com")) errors.push(`failed ${r.url()}`); });
       const res = await page.goto(BASE + url, { waitUntil: "networkidle" });
       if (url !== "/404.html" && (!res || res.status() !== 200)) fail(where, `status ${res && res.status()}`);

@@ -3,7 +3,7 @@
 //   BASE_URL=http://127.0.0.1:4173 node tests/screens.e2e.cjs
 //
 // Checks, at desktop, tablet, phone, landscape and zoomed sizes:
-//   - the Index, Available and 404 are one viewport on a desktop or laptop screen;
+//   - the Index and 404 are one viewport on a desktop or laptop screen;
 //   - no image anywhere is taller or wider than the viewport, so each one is seen whole;
 //   - on a large screen each work's media item is centred in a screen of its own, and
 //     the text beside it stays inside the viewport;
@@ -31,10 +31,10 @@ const OTHER = [
   ["zoom 200%", { viewport: { width: 720, height: 450 } }],
   ["zoom 400%", { viewport: { width: 360, height: 225 } }],
 ];
-const ONE_SCREEN = ["/index/", "/available/", "/404.html"];
+const ONE_SCREEN = ["/index/", "/404.html"];
 
 function pages() {
-  const list = ["/index/", "/available/", "/404.html"];
+  const list = ["/index/", "/prints/", "/prints/dooley/", "/prints/the-rope/", "/prints/sketchbook-3/", "/404.html"];
   for (const slug of fs.readdirSync("site/work")) list.push(`/work/${slug}/`);
   return list;
 }

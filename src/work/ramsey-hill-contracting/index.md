@@ -5,7 +5,7 @@ disciplines: ["Identity"]
 role: "Logo"
 client: "Ramsey Hill Contracting"
 featured: false
-order: 6
+order: 8
 draft: false
 media:
   - type: "grid"
