@@ -2,7 +2,7 @@
 
 Instructions for every agent here, Codex and Claude Code alike; `CLAUDE.md` points to this file. The site itself is documented in [README.md](README.md): read it before changing anything, especially **Permanent requirements**, **Deploy** and **Tests**.
 
-## Common ground (D-060)
+## Common ground (register AGENTS.md §16)
 
 GitHub is the shared record. Nothing that matters may live only in a chat, a session or a local folder.
 
